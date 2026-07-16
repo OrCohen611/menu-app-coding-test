@@ -1,0 +1,21 @@
+# OS cruft
+.DS_Store
+
+# Erlang crash dumps (can appear at the repo root, not just backend/)
+erl_crash.dump
+
+# Stray logs
+*.log
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# Backend build artifacts (backend/.gitignore also covers these relative to backend/)
+backend/_build/
+backend/deps/
+backend/cover/
+
+# Frontend build artifacts (frontend/.gitignore also covers these relative to frontend/)
+frontend/node_modules/
+frontend/.next/
