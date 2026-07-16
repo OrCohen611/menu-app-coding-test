@@ -20,18 +20,23 @@ export default function DietaryFilters() {
       </legend>
       {DIETARY_TAGS.map((tag) => {
         const inputId = `diet-filter-${tag}`;
+        const isChecked = selectedDiets.includes(tag);
         return (
           <label
             key={tag}
             htmlFor={inputId}
-            className="flex items-center gap-1.5 text-sm text-zinc-700 dark:text-zinc-300 cursor-pointer select-none"
+            className={`flex items-center gap-2 text-sm px-3 py-1.5 rounded-full border cursor-pointer select-none shadow-sm transition-all duration-150 hover:shadow-md hover:-translate-y-0.5 ${
+              isChecked
+                ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300'
+                : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-300'
+            }`}
           >
             <input
               id={inputId}
               type="checkbox"
-              checked={selectedDiets.includes(tag)}
+              checked={isChecked}
               onChange={() => toggleDietFilter(tag)}
-              className="h-4 w-4 rounded border-zinc-300 text-emerald-500 focus:ring-emerald-500/50"
+              className="h-4 w-4 rounded border-zinc-300 dark:border-zinc-600 text-emerald-500 accent-emerald-500 cursor-pointer transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30"
             />
             {formatTagLabel(tag)}
           </label>
